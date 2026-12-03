@@ -1,0 +1,130 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Automatic Google-authenticated user profile for Cine Plus+.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the signed-in Google user."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display name from the user's Google account."
+        },
+        "email": {
+          "type": "string",
+          "description": "Email address from the user's Google account."
+        },
+        "photoUrl": {
+          "type": "string",
+          "description": "Avatar photo URL from the user's Google account."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the account was first created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last sign-in or profile update (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": ["userId", "displayName", "createdAt", "updatedAt"]
+    },
+    "WatchHistoryEntry": {
+      "title": "WatchHistoryEntry",
+      "description": "Saved playback position for a movie or series episode to resume across devices.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "tmdbId": {
+          "type": "integer",
+          "description": "TMDb media identifier."
+        },
+        "type": {
+          "type": "string",
+          "enum": ["movie", "tv"],
+          "description": "Media type: movie or tv."
+        },
+        "title": {
+          "type": "string",
+          "description": "Movie or series title."
+        },
+        "posterPath": {
+          "type": "string",
+          "description": "Poster image path or full URL."
+        },
+        "backdropPath": {
+          "type": "string",
+          "description": "Backdrop image path or full URL."
+        },
+        "seasonNumber": {
+          "type": "integer",
+          "description": "Season number for TV series."
+        },
+        "episodeNumber": {
+          "type": "integer",
+          "description": "Episode number for TV series."
+        },
+        "episodeTitle": {
+          "type": "string",
+          "description": "Episode title for TV series."
+        },
+        "progress": {
+          "type": "number",
+          "description": "Saved playback position in seconds."
+        },
+        "duration": {
+          "type": "number",
+          "description": "Total duration in seconds."
+        },
+        "percentage": {
+          "type": "number",
+          "description": "Completion percentage from 0 to 100."
+        },
+        "lastWatched": {
+          "type": "integer",
+          "description": "Client epoch milliseconds for sorting most recently watched titles."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "tmdbId",
+        "type",
+        "title",
+        "progress",
+        "duration",
+        "percentage",
+        "lastWatched",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user account profile automatically created on first Google Sign-In."
+    },
+    "/users/{userId}/watchHistory/{historyId}": {
+      "schema": { "$ref": "#/entities/WatchHistoryEntry" },
+      "description": "Per-user synced movie and episode watch history for cross-device Continue Watching."
+    }
+  }
+}

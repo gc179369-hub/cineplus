@@ -1,0 +1,6 @@
+{
+  "name": "Cine Plus+",
+  "description": "Aplicativo nativo Android de streaming de filmes e séries com interface glass vermelha, player integrado (Servidor 1 e Servidor 2) e sincronização automática de histórico via conta Google.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
